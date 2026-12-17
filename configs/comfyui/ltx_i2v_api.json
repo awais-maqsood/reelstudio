@@ -1,0 +1,903 @@
+{
+  "101": {
+    "inputs": {
+      "model_name": "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors"
+    },
+    "class_type": "LatentUpscaleModelLoader",
+    "_meta": {
+      "title": "Load Latent Upscale Model",
+      "cnr_id": "comfy-core",
+      "ver": "0.7.0"
+    }
+  },
+  "149": {
+    "inputs": {
+      "image": "clip 2 start.JPG"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image1",
+      "cnr_id": "comfy-core",
+      "ver": "0.8.2"
+    }
+  },
+  "174": {
+    "inputs": {
+      "vae_name": "ltx-2.5-video-vae-bf16.safetensors",
+      "device": "main_device",
+      "weight_dtype": "bf16"
+    },
+    "class_type": "VAELoaderKJ",
+    "_meta": {
+      "title": "VAELoader Video",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "c6ce76d00bb8177d1b0286cad891df08eff5226e"
+    }
+  },
+  "175": {
+    "inputs": {
+      "vae_name": "ltx-2.5-audio-vae-bf16.safetensors",
+      "device": "main_device",
+      "weight_dtype": "bf16"
+    },
+    "class_type": "VAELoaderKJ",
+    "_meta": {
+      "title": "VAELoader Audio",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "c6ce76d00bb8177d1b0286cad891df08eff5226e"
+    }
+  },
+  "188": {
+    "inputs": {
+      "frame_rate": [
+        "5446",
+        0
+      ],
+      "loop_count": 0,
+      "filename_prefix": "ViMax/ltx_i2v",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 10,
+      "save_metadata": false,
+      "trim_to_audio": false,
+      "pingpong": false,
+      "save_output": true,
+      "images": [
+        "209:638",
+        0
+      ],
+      "audio": [
+        "209:634",
+        0
+      ]
+    },
+    "class_type": "VHS_VideoCombine",
+    "_meta": {
+      "title": "Video Combine 🎥🅥🅗🅢",
+      "cnr_id": "comfyui-videohelpersuite",
+      "ver": "1.7.9"
+    }
+  },
+  "196": {
+    "inputs": {
+      "Xi": 10,
+      "Xf": 10,
+      "isfloatX": 0
+    },
+    "class_type": "mxSlider",
+    "_meta": {
+      "title": "Clip Length ( in seconds )",
+      "cnr_id": "comfyui-mxtoolkit",
+      "aux_id": "Smirnov75/ComfyUI-mxToolkit",
+      "ver": "0.9.92"
+    }
+  },
+  "5429": {
+    "inputs": {
+      "resize_type": "scale dimensions",
+      "resize_type.width": [
+        "5736",
+        0
+      ],
+      "resize_type.height": [
+        "5736",
+        1
+      ],
+      "resize_type.crop": "center",
+      "scale_method": "lanczos",
+      "input": [
+        "149",
+        0
+      ]
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Resize Image/Mask",
+      "cnr_id": "comfy-core",
+      "ver": "0.7.0"
+    }
+  },
+  "5445": {
+    "inputs": {
+      "value": 24
+    },
+    "class_type": "INTConstant",
+    "_meta": {
+      "title": "FPS",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "37659859825cea55940a58110525795ce5deb8be"
+    }
+  },
+  "5446": {
+    "inputs": {
+      "a": [
+        "5445",
+        0
+      ]
+    },
+    "class_type": "CM_IntToFloat",
+    "_meta": {
+      "title": "IntToFloat",
+      "cnr_id": "ComfyMath",
+      "ver": "c01177221c31b8e5fbc062778fc8254aeb541638"
+    }
+  },
+  "5536": {
+    "inputs": {
+      "text": "",
+      "clip": [
+        "5730",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt) positive",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.56"
+    }
+  },
+  "5537": {
+    "inputs": {
+      "text": "blurry, low quality, still frame, frames, watermark, overlay, titles, has blurbox, has subtitles",
+      "clip": [
+        "5730",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt) negative",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.56"
+    }
+  },
+  "5560": {
+    "inputs": {
+      "unet_name": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Diffusion Model Loader for V-ram 16G~",
+      "cnr_id": "comfy-core",
+      "ver": "0.16.1"
+    }
+  },
+  "5727": {
+    "inputs": {
+      "clip_name": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+      "type": "ltxv",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.29.0"
+    }
+  },
+  "5730": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "lora_1": {
+        "on": true,
+        "lora": "LTX-2.3-OmniNFT-RL-Lora_bf16.safetensors",
+        "strength": 0.4
+      },
+      "lora_2": {
+        "on": true,
+        "lora": "ltx2.3-transition.safetensors",
+        "strength": 0.8
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "5560",
+        0
+      ],
+      "clip": [
+        "5727",
+        0
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "Power Lora Loader (rgthree)",
+      "cnr_id": "rgthree-comfy",
+      "ver": "6b76ee6f2c5a007710b5a16f97c94330d6ecc871"
+    }
+  },
+  "5736": {
+    "inputs": {
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 2,
+      "multiple": 32
+    },
+    "class_type": "ResolutionSelector",
+    "_meta": {
+      "title": "Resolution Selector",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "5744": {
+    "inputs": {
+      "vae_name": "taeltx2_3.safetensors",
+      "device": "main_device",
+      "weight_dtype": "bf16"
+    },
+    "class_type": "VAELoaderKJ",
+    "_meta": {
+      "title": "Tiny VAELoader KJ",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "1.2.5"
+    }
+  },
+  "5747": {
+    "inputs": {
+      "max_resolution": 1024,
+      "jpeg_quality": 80,
+      "suppress_default_preview": true,
+      "preview_frames": 240,
+      "preview_fps": 24,
+      "tiny_vae": "none",
+      "model": [
+        "5730",
+        0
+      ],
+      "vae": [
+        "5744",
+        0
+      ]
+    },
+    "class_type": "ModelPreviewOverrideKJ",
+    "_meta": {
+      "title": "Model Preview Override",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "5219cd171cb44e2edce9e4daad6cc42c41eded5c"
+    }
+  },
+  "209:634": {
+    "inputs": {
+      "samples": [
+        "209:631",
+        1
+      ],
+      "audio_vae": [
+        "175",
+        0
+      ]
+    },
+    "class_type": "LTXVAudioVAEDecode",
+    "_meta": {
+      "title": "LTXV Audio VAE Decode",
+      "cnr_id": "comfy-core",
+      "ver": "0.7.0"
+    }
+  },
+  "209:5640": {
+    "inputs": {
+      "anything": [
+        "209:620",
+        1
+      ]
+    },
+    "class_type": "easy cleanGpuUsed",
+    "_meta": {
+      "title": "Clean VRAM Used",
+      "cnr_id": "comfyui-easy-use",
+      "ver": "1.3.4"
+    }
+  },
+  "209:620": {
+    "inputs": {
+      "noise": [
+        "209:5762",
+        0
+      ],
+      "guider": [
+        "209:5653",
+        0
+      ],
+      "sampler": [
+        "209:624",
+        0
+      ],
+      "sigmas": [
+        "209:5761",
+        0
+      ],
+      "latent_image": [
+        "209:621",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.75"
+    }
+  },
+  "209:631": {
+    "inputs": {
+      "av_latent": [
+        "209:5640",
+        0
+      ]
+    },
+    "class_type": "LTXVSeparateAVLatent",
+    "_meta": {
+      "title": "Separate AV Latent",
+      "cnr_id": "comfy-core",
+      "ver": "0.5.1"
+    }
+  },
+  "209:5653": {
+    "inputs": {
+      "anything": [
+        "209:5758",
+        0
+      ]
+    },
+    "class_type": "easy cleanGpuUsed",
+    "_meta": {
+      "title": "Clean VRAM Used",
+      "cnr_id": "comfyui-easy-use",
+      "ver": "1.3.4"
+    }
+  },
+  "209:621": {
+    "inputs": {
+      "video_latent": [
+        "209:154",
+        0
+      ],
+      "audio_latent": [
+        "209:636",
+        1
+      ]
+    },
+    "class_type": "LTXVConcatAVLatent",
+    "_meta": {
+      "title": "Concat AV Latent",
+      "cnr_id": "comfy-core",
+      "ver": "0.5.1"
+    }
+  },
+  "209:118": {
+    "inputs": {
+      "samples": [
+        "209:636",
+        0
+      ],
+      "upscale_model": [
+        "101",
+        0
+      ],
+      "vae": [
+        "174",
+        0
+      ]
+    },
+    "class_type": "LTXVLatentUpsampler",
+    "_meta": {
+      "title": "LTXVLatentUpsampler",
+      "cnr_id": "comfy-core",
+      "ver": "0.7.0"
+    }
+  },
+  "209:622": {
+    "inputs": {
+      "noise": [
+        "209:5541",
+        0
+      ],
+      "guider": [
+        "209:5652",
+        0
+      ],
+      "sampler": [
+        "209:624",
+        0
+      ],
+      "sigmas": [
+        "209:5760",
+        0
+      ],
+      "latent_image": [
+        "209:5637",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.75"
+    }
+  },
+  "209:636": {
+    "inputs": {
+      "av_latent": [
+        "209:5638",
+        0
+      ]
+    },
+    "class_type": "LTXVSeparateAVLatent",
+    "_meta": {
+      "title": "Separate AV Latent",
+      "cnr_id": "comfy-core",
+      "ver": "0.5.1"
+    }
+  },
+  "209:5637": {
+    "inputs": {
+      "anything": [
+        "209:623",
+        0
+      ]
+    },
+    "class_type": "easy cleanGpuUsed",
+    "_meta": {
+      "title": "Clean VRAM Used",
+      "cnr_id": "comfyui-easy-use",
+      "ver": "1.3.4"
+    }
+  },
+  "209:5652": {
+    "inputs": {
+      "anything": [
+        "209:5759",
+        0
+      ]
+    },
+    "class_type": "easy cleanGpuUsed",
+    "_meta": {
+      "title": "Clean VRAM Used",
+      "cnr_id": "comfyui-easy-use",
+      "ver": "1.3.4"
+    }
+  },
+  "209:624": {
+    "inputs": {
+      "sampler_name": "euler_ancestral"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.75"
+    }
+  },
+  "209:5759": {
+    "inputs": {
+      "video_cfg": 1,
+      "audio_cfg": 1,
+      "model": [
+        "5747",
+        0
+      ],
+      "positive": [
+        "209:639",
+        0
+      ],
+      "negative": [
+        "209:639",
+        1
+      ]
+    },
+    "class_type": "LTXVDualCFGGuider",
+    "_meta": {
+      "title": "LTXV Dual CFG Guider",
+      "cnr_id": "comfy-core",
+      "ver": "0.28.0"
+    }
+  },
+  "209:5508": {
+    "inputs": {
+      "value": [
+        "5446",
+        0
+      ]
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "fps",
+      "cnr_id": "comfy-core",
+      "ver": "0.16.0"
+    }
+  },
+  "209:627": {
+    "inputs": {
+      "image": [
+        "209:628",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Get Image Size",
+      "cnr_id": "comfy-core",
+      "ver": "0.7.0"
+    }
+  },
+  "209:632": {
+    "inputs": {
+      "width": [
+        "5736",
+        0
+      ],
+      "height": [
+        "5736",
+        1
+      ],
+      "batch_size": 1,
+      "color": 0
+    },
+    "class_type": "EmptyImage",
+    "_meta": {
+      "title": "Empty Image",
+      "cnr_id": "comfy-core",
+      "ver": "0.5.1"
+    }
+  },
+  "209:5509": {
+    "inputs": {
+      "a": [
+        "209:5508",
+        0
+      ]
+    },
+    "class_type": "CM_FloatToInt",
+    "_meta": {
+      "title": "FloatToInt",
+      "cnr_id": "ComfyMath",
+      "aux_id": "evanspearman/ComfyMath",
+      "ver": "c01177221c31b8e5fbc062778fc8254aeb541638"
+    }
+  },
+  "209:5761": {
+    "inputs": {
+      "sigmas": "0.85, 0.7250, 0.4219, 0.0"
+    },
+    "class_type": "ManualSigmas",
+    "_meta": {
+      "title": "ManualSigmas",
+      "cnr_id": "comfy-core",
+      "ver": "0.5.1"
+    }
+  },
+  "209:5760": {
+    "inputs": {
+      "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+    },
+    "class_type": "ManualSigmas",
+    "_meta": {
+      "title": "ManualSigmas",
+      "cnr_id": "comfy-core",
+      "ver": "0.14.1"
+    }
+  },
+  "209:5758": {
+    "inputs": {
+      "video_cfg": 1,
+      "audio_cfg": 1,
+      "model": [
+        "209:5567",
+        0
+      ],
+      "positive": [
+        "209:639",
+        0
+      ],
+      "negative": [
+        "209:639",
+        1
+      ]
+    },
+    "class_type": "LTXVDualCFGGuider",
+    "_meta": {
+      "title": "LTXV Dual CFG Guider",
+      "cnr_id": "comfy-core",
+      "ver": "0.28.0"
+    }
+  },
+  "209:5762": {
+    "inputs": {
+      "noise_seed": 42
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.75"
+    }
+  },
+  "209:628": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "scale_by": 0.5,
+      "image": [
+        "209:632",
+        0
+      ]
+    },
+    "class_type": "ImageScaleBy",
+    "_meta": {
+      "title": "Upscale Image By",
+      "cnr_id": "comfy-core",
+      "ver": "0.5.1"
+    }
+  },
+  "209:623": {
+    "inputs": {
+      "video_latent": [
+        "209:213",
+        0
+      ],
+      "audio_latent": [
+        "209:626",
+        0
+      ]
+    },
+    "class_type": "LTXVConcatAVLatent",
+    "_meta": {
+      "title": "Concat AV Latent",
+      "cnr_id": "comfy-core",
+      "ver": "0.7.0"
+    }
+  },
+  "209:213": {
+    "inputs": {
+      "strength": 0.7,
+      "bypass": false,
+      "vae": [
+        "174",
+        0
+      ],
+      "image": [
+        "209:212",
+        0
+      ],
+      "latent": [
+        "209:629",
+        0
+      ]
+    },
+    "class_type": "LTXVImgToVideoInplace",
+    "_meta": {
+      "title": "LTXVImgToVideoInplace",
+      "cnr_id": "comfy-core",
+      "ver": "0.7.0"
+    }
+  },
+  "209:626": {
+    "inputs": {
+      "frames_number": [
+        "209:5510",
+        0
+      ],
+      "frame_rate": [
+        "209:5509",
+        0
+      ],
+      "batch_size": 1,
+      "audio_vae": [
+        "175",
+        0
+      ]
+    },
+    "class_type": "LTXVEmptyLatentAudio",
+    "_meta": {
+      "title": "Empty LTXV Latent Audio",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.68"
+    }
+  },
+  "209:629": {
+    "inputs": {
+      "width": [
+        "209:627",
+        0
+      ],
+      "height": [
+        "209:627",
+        1
+      ],
+      "length": [
+        "209:5510",
+        0
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyLTXVLatentVideo",
+    "_meta": {
+      "title": "Empty LTXV Latent Video",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.60"
+    }
+  },
+  "209:5510": {
+    "inputs": {
+      "expression": "a*b+1",
+      "a": [
+        "196",
+        0
+      ],
+      "b": [
+        "209:5508",
+        0
+      ]
+    },
+    "class_type": "MathExpression|pysssss",
+    "_meta": {
+      "title": "Math Expression 🐍",
+      "cnr_id": "comfyui-custom-scripts",
+      "ver": "1.2.5"
+    }
+  },
+  "209:5541": {
+    "inputs": {
+      "noise_seed": 1084352983337995
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.56"
+    }
+  },
+  "209:639": {
+    "inputs": {
+      "frame_rate": [
+        "209:5508",
+        0
+      ],
+      "positive": [
+        "5536",
+        0
+      ],
+      "negative": [
+        "5537",
+        0
+      ]
+    },
+    "class_type": "LTXVConditioning",
+    "_meta": {
+      "title": "LTXVConditioning",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.56"
+    }
+  },
+  "209:5638": {
+    "inputs": {
+      "anything": [
+        "209:622",
+        0
+      ]
+    },
+    "class_type": "easy cleanGpuUsed",
+    "_meta": {
+      "title": "Clean VRAM Used",
+      "cnr_id": "comfyui-easy-use",
+      "ver": "1.3.4"
+    }
+  },
+  "209:154": {
+    "inputs": {
+      "strength": 1,
+      "bypass": false,
+      "vae": [
+        "174",
+        0
+      ],
+      "image": [
+        "209:212",
+        0
+      ],
+      "latent": [
+        "209:118",
+        0
+      ]
+    },
+    "class_type": "LTXVImgToVideoInplace",
+    "_meta": {
+      "title": "LTXVImgToVideoInplace",
+      "cnr_id": "comfy-core",
+      "ver": "0.7.0"
+    }
+  },
+  "209:638": {
+    "inputs": {
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 16,
+      "samples": [
+        "209:631",
+        0
+      ],
+      "vae": [
+        "174",
+        0
+      ]
+    },
+    "class_type": "VAEDecodeTiled",
+    "_meta": {
+      "title": "VAE Decode (Tiled)",
+      "cnr_id": "comfy-core",
+      "ver": "0.7.0"
+    }
+  },
+  "209:212": {
+    "inputs": {
+      "img_compression": 18,
+      "image": [
+        "209:5757",
+        0
+      ]
+    },
+    "class_type": "LTXVPreprocess",
+    "_meta": {
+      "title": "LTXV Preprocess",
+      "cnr_id": "comfy-core",
+      "ver": "0.7.0"
+    }
+  },
+  "209:5757": {
+    "inputs": {
+      "resize_type": "scale longer dimension",
+      "resize_type.longer_size": 1536,
+      "scale_method": "lanczos",
+      "input": [
+        "5429",
+        0
+      ]
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Resize Image/Mask",
+      "cnr_id": "comfy-core",
+      "ver": "0.7.0"
+    }
+  },
+  "209:5567": {
+    "inputs": {
+      "lora_name": "ltx-2-19b-ic-lora-detailer.safetensors",
+      "strength_model": 0.3,
+      "model": [
+        "5747",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Load LoRA",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.75"
+    }
+  }
+}

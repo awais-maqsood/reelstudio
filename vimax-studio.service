@@ -1,0 +1,23 @@
+# ViMax Studio on the GPU server: http://100.116.96.30:4200 (Tailscale only).
+# Installed at /etc/systemd/system/vimax-studio.service; starts on boot and again within 10 s if it stops.
+[Unit]
+Description=ViMax Studio (team film studio, Tailscale only)
+Wants=network-online.target tailscaled.service
+After=network-online.target tailscaled.service
+
+[Service]
+User=root
+WorkingDirectory=/root/vimax/studio
+Environment=STUDIO_HOST=100.116.96.30 PYTHONUTF8=1
+Environment=STUDIO_CLAUDE=/root/vimax/claude/node_modules/.bin/claude
+# our own Claude login, separate from anyone else's on this server
+Environment=CLAUDE_CONFIG_DIR=/root/vimax/claude-home
+ExecStart=/root/vimax/studio/.venv/bin/python studio.py
+# also covers boot: until Tailscale has its address the studio cannot listen, so it retries every 10 s
+Restart=always
+RestartSec=10
+StandardOutput=append:/root/vimax/studio/studio.log
+StandardError=append:/root/vimax/studio/studio.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in · ViMax Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#14161a; --panel:#1d2026; --line:#2e333c; --text:#e8eaee; --dim:#9aa3b2; --accent:#f5b83d; --bad:#ef6b6b; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, "Segoe UI", sans-serif; }
+  form { width:min(340px, 92vw); background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:24px; }
+  h1 { font-size:19px; margin:0 0 4px; }
+  p { margin:0 0 14px; color:var(--dim); }
+  label { display:block; margin:12px 0 4px; color:var(--dim); }
+  input, button { font:inherit; color:var(--text); background:#262a32; border:1px solid var(--line); border-radius:7px; padding:8px 11px; width:100%; }
+  input:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  button { margin-top:18px; cursor:pointer; background:var(--accent); color:#1b1400; border-color:var(--accent); font-weight:600; }
+  button:disabled { opacity:.5; cursor:default; }
+  #error { color:var(--bad); min-height:1.45em; margin:12px 0 0; }
+</style>
+</head>
+<body>
+<form id="f">
+  <h1>ViMax Studio</h1>
+  <p>Sign in with the name and password you were given.</p>
+  <label for="name">Name</label>
+  <input id="name" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+  <label for="password">Password</label>
+  <input id="password" type="password" autocomplete="current-password" required>
+  <button id="go" type="submit">Sign in</button>
+  <p id="error" role="alert"></p>
+</form>
+<script>
+const $ = id => document.getElementById(id);
+$("f").onsubmit = async e => {
+  e.preventDefault();
+  $("go").disabled = true; $("error").textContent = "";
+  try {
+    const r = await fetch("/api/login", {method: "POST", headers: {"Content-Type": "application/json"},
+                                         body: JSON.stringify({name: $("name").value, password: $("password").value})});
+    const data = await r.json();
+    if (data.error) { $("error").textContent = data.error; $("password").select(); }
+    else location.reload();
+  } catch (err) { $("error").textContent = "The studio is not answering."; }
+  $("go").disabled = false;
+};
+</script>
+</body>
+</html>
